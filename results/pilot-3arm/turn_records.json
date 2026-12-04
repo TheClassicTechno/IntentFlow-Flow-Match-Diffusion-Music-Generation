@@ -1,0 +1,2092 @@
+[
+  {
+    "session_id": "synthetic_melody_100bpm-full_history",
+    "arm": "full_history",
+    "turn": 1,
+    "request_text": "Add strings, keep the original melody at 100 BPM",
+    "patch": {
+      "request_text": "Add strings, keep the original melody at 100 BPM",
+      "operations": [
+        {
+          "op": "add_instrument",
+          "key": null,
+          "value": "strings",
+          "priority": "preference",
+          "force": false
+        },
+        {
+          "op": "set",
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "force": false
+        },
+        {
+          "op": "set",
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "force": false
+        }
+      ],
+      "clarification": null,
+      "parser": "rule/1"
+    },
+    "outcome_status": "applied",
+    "message": "",
+    "changes": {
+      "new": [
+        "instrument:strings",
+        "tempo_bpm",
+        "melody"
+      ],
+      "overridden": [],
+      "released": [],
+      "unlocked": [],
+      "carried_over": []
+    },
+    "prompt": {
+      "mode": "full_history",
+      "caption": "instrumental solo piano piece, with strings, 100 BPM, faithful to the original melody. Requested change: Add strings, keep the original melody at 100 BPM.",
+      "constraint_items": [
+        [
+          "instrument:strings",
+          "include"
+        ],
+        [
+          "tempo_bpm",
+          100
+        ],
+        [
+          "melody",
+          true
+        ]
+      ],
+      "template_version": "caption/1"
+    },
+    "source_path": "examples/synthetic_melody_100bpm.wav",
+    "source_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+    "seed": 20261205,
+    "settings": {
+      "model": "acestep-v15-turbo",
+      "task_type": "cover",
+      "inference_steps": 8,
+      "shift": 3.0,
+      "infer_method": "ode",
+      "audio_cover_strength": 1.0,
+      "cover_noise_strength": 0.2,
+      "audio_format": "wav"
+    },
+    "generation": {
+      "status": "ok",
+      "backend": "ace-step/acestep-v15-turbo",
+      "is_mock": false,
+      "audio_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/full_history/turn_01/28a6e44a-ef27-2347-13f8-f238daab8f7e.wav",
+      "elapsed_s": 86.415,
+      "error": null,
+      "metadata": {
+        "model": "acestep-v15-turbo",
+        "seed_requested": 20261205,
+        "seed_used": 20261205,
+        "sample_rate": 48000,
+        "duration_s": 20.2,
+        "worker_elapsed_s": 86.37165329209529,
+        "time_costs": {
+          "dit_diffusion_time_cost": 30.98075795173645,
+          "dit_diffusion_per_step_time_cost": 3.8725947439670563,
+          "dit_total_time_cost": 39.99788188934326,
+          "dit_sampler_mode": "euler",
+          "dit_offload_time_cost": 0.0,
+          "dit_vae_decode_time_cost": 9.014052867889404,
+          "pipeline_total_time": 39.99788188934326
+        }
+      }
+    },
+    "output_sha256": "3bd061cd50c3c879872434342a4d4462431201b0937d705927f20c57240ddc4f",
+    "metrics": [
+      {
+        "name": "tempo_bpm",
+        "status": "pass",
+        "value": 99.38,
+        "target": 100,
+        "threshold": 5.0,
+        "explanation": "estimate 99.4 within \u00b15.0 of 100",
+        "method_version": "tempo/librosa-beat_track/1",
+        "diagnostic_only": false,
+        "details": {
+          "direct_error": 0.62,
+          "octave_error": 50.31
+        }
+      },
+      {
+        "name": "chroma_similarity",
+        "status": "unknown",
+        "value": 0.6954,
+        "target": null,
+        "threshold": null,
+        "explanation": "pitch-class similarity after DTW alignment; NOT melody verification",
+        "method_version": "chroma/cqt-dtw-cosine/1",
+        "diagnostic_only": true,
+        "details": {}
+      },
+      {
+        "name": "instrument:strings",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:strings='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      }
+    ],
+    "state_after": {
+      "schema_version": "intentflow.state/1",
+      "session_id": "synthetic_melody_100bpm-full_history",
+      "original_audio_id": "synthetic_melody_100bpm.wav",
+      "original_audio_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+      "turn_index": 1,
+      "constraints": [
+        {
+          "key": "instrument:strings",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 1
+        },
+        {
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "provenance_turn": 1
+        }
+      ],
+      "history": [
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "instrument:strings",
+          "old": null,
+          "new": {
+            "key": "instrument:strings",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "tempo_bpm",
+          "old": null,
+          "new": {
+            "key": "tempo_bpm",
+            "value": 100,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "melody",
+          "old": null,
+          "new": {
+            "key": "melody",
+            "value": true,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-04T12:38:11+00:00",
+    "generated": true
+  },
+  {
+    "session_id": "synthetic_melody_100bpm-full_history",
+    "arm": "full_history",
+    "turn": 2,
+    "request_text": "Make it nostalgic",
+    "patch": {
+      "request_text": "Make it nostalgic",
+      "operations": [
+        {
+          "op": "set",
+          "key": "mood",
+          "value": "nostalgic",
+          "priority": "preference",
+          "force": false
+        }
+      ],
+      "clarification": null,
+      "parser": "rule/1"
+    },
+    "outcome_status": "applied",
+    "message": "",
+    "changes": {
+      "new": [
+        "mood"
+      ],
+      "overridden": [],
+      "released": [],
+      "unlocked": [],
+      "carried_over": [
+        "instrument:strings",
+        "tempo_bpm",
+        "melody"
+      ]
+    },
+    "prompt": {
+      "mode": "full_history",
+      "caption": "instrumental solo piano piece, with strings, 100 BPM, faithful to the original melody, nostalgic mood. Requested change: Add strings, keep the original melody at 100 BPM; Make it nostalgic.",
+      "constraint_items": [
+        [
+          "instrument:strings",
+          "include"
+        ],
+        [
+          "tempo_bpm",
+          100
+        ],
+        [
+          "melody",
+          true
+        ],
+        [
+          "mood",
+          "nostalgic"
+        ]
+      ],
+      "template_version": "caption/1"
+    },
+    "source_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/full_history/turn_01/28a6e44a-ef27-2347-13f8-f238daab8f7e.wav",
+    "source_sha256": "3bd061cd50c3c879872434342a4d4462431201b0937d705927f20c57240ddc4f",
+    "seed": 20261206,
+    "settings": {
+      "model": "acestep-v15-turbo",
+      "task_type": "cover",
+      "inference_steps": 8,
+      "shift": 3.0,
+      "infer_method": "ode",
+      "audio_cover_strength": 1.0,
+      "cover_noise_strength": 0.2,
+      "audio_format": "wav"
+    },
+    "generation": {
+      "status": "ok",
+      "backend": "ace-step/acestep-v15-turbo",
+      "is_mock": false,
+      "audio_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/full_history/turn_02/9cc922d7-c51c-9603-0ca2-f9307ae68c36.wav",
+      "elapsed_s": 89.476,
+      "error": null,
+      "metadata": {
+        "model": "acestep-v15-turbo",
+        "seed_requested": 20261206,
+        "seed_used": 20261206,
+        "sample_rate": 48000,
+        "duration_s": 20.2,
+        "worker_elapsed_s": 89.42934049991891,
+        "time_costs": {
+          "dit_diffusion_time_cost": 361.8323938846588,
+          "dit_diffusion_per_step_time_cost": 45.22904923558235,
+          "dit_total_time_cost": 371.8490710258484,
+          "dit_sampler_mode": "euler",
+          "dit_offload_time_cost": 0.0,
+          "dit_vae_decode_time_cost": 10.01326298713684,
+          "pipeline_total_time": 371.8490710258484
+        }
+      }
+    },
+    "output_sha256": "c650ae46f6ba3f99f1fa51023a5d3e17724bdea952cf849e56735cdca1286cc2",
+    "metrics": [
+      {
+        "name": "tempo_bpm",
+        "status": "pass",
+        "value": 99.38,
+        "target": 100,
+        "threshold": 5.0,
+        "explanation": "estimate 99.4 within \u00b15.0 of 100",
+        "method_version": "tempo/librosa-beat_track/1",
+        "diagnostic_only": false,
+        "details": {
+          "direct_error": 0.62,
+          "octave_error": 50.31
+        }
+      },
+      {
+        "name": "chroma_similarity",
+        "status": "unknown",
+        "value": 0.6222,
+        "target": null,
+        "threshold": null,
+        "explanation": "pitch-class similarity after DTW alignment; NOT melody verification",
+        "method_version": "chroma/cqt-dtw-cosine/1",
+        "diagnostic_only": true,
+        "details": {}
+      },
+      {
+        "name": "instrument:strings",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:strings='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      },
+      {
+        "name": "mood",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for mood='nostalgic'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      }
+    ],
+    "state_after": {
+      "schema_version": "intentflow.state/1",
+      "session_id": "synthetic_melody_100bpm-full_history",
+      "original_audio_id": "synthetic_melody_100bpm.wav",
+      "original_audio_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+      "turn_index": 2,
+      "constraints": [
+        {
+          "key": "instrument:strings",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 1
+        },
+        {
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "mood",
+          "value": "nostalgic",
+          "priority": "preference",
+          "provenance_turn": 2
+        }
+      ],
+      "history": [
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "instrument:strings",
+          "old": null,
+          "new": {
+            "key": "instrument:strings",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "tempo_bpm",
+          "old": null,
+          "new": {
+            "key": "tempo_bpm",
+            "value": 100,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "melody",
+          "old": null,
+          "new": {
+            "key": "melody",
+            "value": true,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 2,
+          "action": "added",
+          "key": "mood",
+          "old": null,
+          "new": {
+            "key": "mood",
+            "value": "nostalgic",
+            "priority": "preference",
+            "provenance_turn": 2
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-04T12:45:15+00:00",
+    "generated": true
+  },
+  {
+    "session_id": "synthetic_melody_100bpm-full_history",
+    "arm": "full_history",
+    "turn": 3,
+    "request_text": "Add electronic percussion",
+    "patch": {
+      "request_text": "Add electronic percussion",
+      "operations": [
+        {
+          "op": "add_instrument",
+          "key": null,
+          "value": "electronic percussion",
+          "priority": "preference",
+          "force": false
+        }
+      ],
+      "clarification": null,
+      "parser": "rule/1"
+    },
+    "outcome_status": "applied",
+    "message": "",
+    "changes": {
+      "new": [
+        "instrument:electronic percussion"
+      ],
+      "overridden": [],
+      "released": [],
+      "unlocked": [],
+      "carried_over": [
+        "instrument:strings",
+        "tempo_bpm",
+        "melody",
+        "mood"
+      ]
+    },
+    "prompt": {
+      "mode": "full_history",
+      "caption": "instrumental solo piano piece, with strings, electronic percussion, 100 BPM, faithful to the original melody, nostalgic mood. Requested change: Add strings, keep the original melody at 100 BPM; Make it nostalgic; Add electronic percussion.",
+      "constraint_items": [
+        [
+          "instrument:strings",
+          "include"
+        ],
+        [
+          "tempo_bpm",
+          100
+        ],
+        [
+          "melody",
+          true
+        ],
+        [
+          "mood",
+          "nostalgic"
+        ],
+        [
+          "instrument:electronic percussion",
+          "include"
+        ]
+      ],
+      "template_version": "caption/1"
+    },
+    "source_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/full_history/turn_02/9cc922d7-c51c-9603-0ca2-f9307ae68c36.wav",
+    "source_sha256": "c650ae46f6ba3f99f1fa51023a5d3e17724bdea952cf849e56735cdca1286cc2",
+    "seed": 20261207,
+    "settings": {
+      "model": "acestep-v15-turbo",
+      "task_type": "cover",
+      "inference_steps": 8,
+      "shift": 3.0,
+      "infer_method": "ode",
+      "audio_cover_strength": 1.0,
+      "cover_noise_strength": 0.2,
+      "audio_format": "wav"
+    },
+    "generation": {
+      "status": "ok",
+      "backend": "ace-step/acestep-v15-turbo",
+      "is_mock": false,
+      "audio_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/full_history/turn_03/28db7020-2198-c05f-9192-ac7d4313e918.wav",
+      "elapsed_s": 111.399,
+      "error": null,
+      "metadata": {
+        "model": "acestep-v15-turbo",
+        "seed_requested": 20261207,
+        "seed_used": 20261207,
+        "sample_rate": 48000,
+        "duration_s": 20.2,
+        "worker_elapsed_s": 111.35270854178816,
+        "time_costs": {
+          "dit_diffusion_time_cost": 939.0634310245514,
+          "dit_diffusion_per_step_time_cost": 117.38292887806892,
+          "dit_total_time_cost": 948.8207082748413,
+          "dit_sampler_mode": "euler",
+          "dit_offload_time_cost": 0.0,
+          "dit_vae_decode_time_cost": 9.756086111068726,
+          "pipeline_total_time": 948.8207082748413
+        }
+      }
+    },
+    "output_sha256": "5e3ad74c0e44fecac96c502637788b5b07279ce30003282828669e096334e2e1",
+    "metrics": [
+      {
+        "name": "tempo_bpm",
+        "status": "pass",
+        "value": 99.38,
+        "target": 100,
+        "threshold": 5.0,
+        "explanation": "estimate 99.4 within \u00b15.0 of 100",
+        "method_version": "tempo/librosa-beat_track/1",
+        "diagnostic_only": false,
+        "details": {
+          "direct_error": 0.62,
+          "octave_error": 50.31
+        }
+      },
+      {
+        "name": "chroma_similarity",
+        "status": "unknown",
+        "value": 0.7553,
+        "target": null,
+        "threshold": null,
+        "explanation": "pitch-class similarity after DTW alignment; NOT melody verification",
+        "method_version": "chroma/cqt-dtw-cosine/1",
+        "diagnostic_only": true,
+        "details": {}
+      },
+      {
+        "name": "instrument:strings",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:strings='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      },
+      {
+        "name": "mood",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for mood='nostalgic'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      },
+      {
+        "name": "instrument:electronic percussion",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:electronic percussion='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      }
+    ],
+    "state_after": {
+      "schema_version": "intentflow.state/1",
+      "session_id": "synthetic_melody_100bpm-full_history",
+      "original_audio_id": "synthetic_melody_100bpm.wav",
+      "original_audio_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+      "turn_index": 3,
+      "constraints": [
+        {
+          "key": "instrument:strings",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 1
+        },
+        {
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "mood",
+          "value": "nostalgic",
+          "priority": "preference",
+          "provenance_turn": 2
+        },
+        {
+          "key": "instrument:electronic percussion",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 3
+        }
+      ],
+      "history": [
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "instrument:strings",
+          "old": null,
+          "new": {
+            "key": "instrument:strings",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "tempo_bpm",
+          "old": null,
+          "new": {
+            "key": "tempo_bpm",
+            "value": 100,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "melody",
+          "old": null,
+          "new": {
+            "key": "melody",
+            "value": true,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 2,
+          "action": "added",
+          "key": "mood",
+          "old": null,
+          "new": {
+            "key": "mood",
+            "value": "nostalgic",
+            "priority": "preference",
+            "provenance_turn": 2
+          }
+        },
+        {
+          "turn": 3,
+          "action": "added",
+          "key": "instrument:electronic percussion",
+          "old": null,
+          "new": {
+            "key": "instrument:electronic percussion",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 3
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-04T13:05:13+00:00",
+    "generated": true
+  },
+  {
+    "session_id": "synthetic_melody_100bpm-latest_only",
+    "arm": "latest_only",
+    "turn": 1,
+    "request_text": "Add strings, keep the original melody at 100 BPM",
+    "patch": {
+      "request_text": "Add strings, keep the original melody at 100 BPM",
+      "operations": [
+        {
+          "op": "add_instrument",
+          "key": null,
+          "value": "strings",
+          "priority": "preference",
+          "force": false
+        },
+        {
+          "op": "set",
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "force": false
+        },
+        {
+          "op": "set",
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "force": false
+        }
+      ],
+      "clarification": null,
+      "parser": "rule/1"
+    },
+    "outcome_status": "applied",
+    "message": "",
+    "changes": {
+      "new": [
+        "instrument:strings",
+        "tempo_bpm",
+        "melody"
+      ],
+      "overridden": [],
+      "released": [],
+      "unlocked": [],
+      "carried_over": []
+    },
+    "prompt": {
+      "mode": "latest_only",
+      "caption": "instrumental solo piano piece, with strings, 100 BPM, faithful to the original melody. Requested change: Add strings, keep the original melody at 100 BPM.",
+      "constraint_items": [
+        [
+          "instrument:strings",
+          "include"
+        ],
+        [
+          "tempo_bpm",
+          100
+        ],
+        [
+          "melody",
+          true
+        ]
+      ],
+      "template_version": "caption/1"
+    },
+    "source_path": "examples/synthetic_melody_100bpm.wav",
+    "source_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+    "seed": 20261205,
+    "settings": {
+      "model": "acestep-v15-turbo",
+      "task_type": "cover",
+      "inference_steps": 8,
+      "shift": 3.0,
+      "infer_method": "ode",
+      "audio_cover_strength": 1.0,
+      "cover_noise_strength": 0.2,
+      "audio_format": "wav"
+    },
+    "generation": {
+      "status": "ok",
+      "backend": "ace-step/acestep-v15-turbo",
+      "is_mock": false,
+      "audio_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/latest_only/turn_01/28a6e44a-ef27-2347-13f8-f238daab8f7e.wav",
+      "elapsed_s": 65.955,
+      "error": null,
+      "metadata": {
+        "model": "acestep-v15-turbo",
+        "seed_requested": 20261205,
+        "seed_used": 20261205,
+        "sample_rate": 48000,
+        "duration_s": 20.2,
+        "worker_elapsed_s": 65.8320295419544,
+        "time_costs": {
+          "dit_diffusion_time_cost": 33.15213418006897,
+          "dit_diffusion_per_step_time_cost": 4.144016772508621,
+          "dit_total_time_cost": 41.565606117248535,
+          "dit_sampler_mode": "euler",
+          "dit_offload_time_cost": 0.0,
+          "dit_vae_decode_time_cost": 8.41242003440857,
+          "pipeline_total_time": 41.565606117248535
+        }
+      }
+    },
+    "output_sha256": "3bd061cd50c3c879872434342a4d4462431201b0937d705927f20c57240ddc4f",
+    "metrics": [
+      {
+        "name": "tempo_bpm",
+        "status": "pass",
+        "value": 99.38,
+        "target": 100,
+        "threshold": 5.0,
+        "explanation": "estimate 99.4 within \u00b15.0 of 100",
+        "method_version": "tempo/librosa-beat_track/1",
+        "diagnostic_only": false,
+        "details": {
+          "direct_error": 0.62,
+          "octave_error": 50.31
+        }
+      },
+      {
+        "name": "chroma_similarity",
+        "status": "unknown",
+        "value": 0.6954,
+        "target": null,
+        "threshold": null,
+        "explanation": "pitch-class similarity after DTW alignment; NOT melody verification",
+        "method_version": "chroma/cqt-dtw-cosine/1",
+        "diagnostic_only": true,
+        "details": {}
+      },
+      {
+        "name": "instrument:strings",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:strings='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      }
+    ],
+    "state_after": {
+      "schema_version": "intentflow.state/1",
+      "session_id": "synthetic_melody_100bpm-latest_only",
+      "original_audio_id": "synthetic_melody_100bpm.wav",
+      "original_audio_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+      "turn_index": 1,
+      "constraints": [
+        {
+          "key": "instrument:strings",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 1
+        },
+        {
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "provenance_turn": 1
+        }
+      ],
+      "history": [
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "instrument:strings",
+          "old": null,
+          "new": {
+            "key": "instrument:strings",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "tempo_bpm",
+          "old": null,
+          "new": {
+            "key": "tempo_bpm",
+            "value": 100,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "melody",
+          "old": null,
+          "new": {
+            "key": "melody",
+            "value": true,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-04T12:03:13+00:00",
+    "generated": true
+  },
+  {
+    "session_id": "synthetic_melody_100bpm-latest_only",
+    "arm": "latest_only",
+    "turn": 2,
+    "request_text": "Make it nostalgic",
+    "patch": {
+      "request_text": "Make it nostalgic",
+      "operations": [
+        {
+          "op": "set",
+          "key": "mood",
+          "value": "nostalgic",
+          "priority": "preference",
+          "force": false
+        }
+      ],
+      "clarification": null,
+      "parser": "rule/1"
+    },
+    "outcome_status": "applied",
+    "message": "",
+    "changes": {
+      "new": [
+        "mood"
+      ],
+      "overridden": [],
+      "released": [],
+      "unlocked": [],
+      "carried_over": [
+        "instrument:strings",
+        "tempo_bpm",
+        "melody"
+      ]
+    },
+    "prompt": {
+      "mode": "latest_only",
+      "caption": "instrumental solo piano piece, nostalgic mood. Requested change: Make it nostalgic.",
+      "constraint_items": [
+        [
+          "mood",
+          "nostalgic"
+        ]
+      ],
+      "template_version": "caption/1"
+    },
+    "source_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/latest_only/turn_01/28a6e44a-ef27-2347-13f8-f238daab8f7e.wav",
+    "source_sha256": "3bd061cd50c3c879872434342a4d4462431201b0937d705927f20c57240ddc4f",
+    "seed": 20261206,
+    "settings": {
+      "model": "acestep-v15-turbo",
+      "task_type": "cover",
+      "inference_steps": 8,
+      "shift": 3.0,
+      "infer_method": "ode",
+      "audio_cover_strength": 1.0,
+      "cover_noise_strength": 0.2,
+      "audio_format": "wav"
+    },
+    "generation": {
+      "status": "ok",
+      "backend": "ace-step/acestep-v15-turbo",
+      "is_mock": false,
+      "audio_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/latest_only/turn_02/f53ed41a-c634-be37-b136-2a7ef709f67a.wav",
+      "elapsed_s": 76.872,
+      "error": null,
+      "metadata": {
+        "model": "acestep-v15-turbo",
+        "seed_requested": 20261206,
+        "seed_used": 20261206,
+        "sample_rate": 48000,
+        "duration_s": 20.2,
+        "worker_elapsed_s": 76.80313795804977,
+        "time_costs": {
+          "dit_diffusion_time_cost": 30.2772319316864,
+          "dit_diffusion_per_step_time_cost": 3.7846539914608,
+          "dit_total_time_cost": 39.056315898895264,
+          "dit_sampler_mode": "euler",
+          "dit_offload_time_cost": 0.0,
+          "dit_vae_decode_time_cost": 8.778656005859375,
+          "pipeline_total_time": 39.056315898895264
+        }
+      }
+    },
+    "output_sha256": "1defad5bf55efcef898431ce495bee188378db786172f7a94267397cb78de4c2",
+    "metrics": [
+      {
+        "name": "tempo_bpm",
+        "status": "pass",
+        "value": 99.38,
+        "target": 100,
+        "threshold": 5.0,
+        "explanation": "estimate 99.4 within \u00b15.0 of 100",
+        "method_version": "tempo/librosa-beat_track/1",
+        "diagnostic_only": false,
+        "details": {
+          "direct_error": 0.62,
+          "octave_error": 50.31
+        }
+      },
+      {
+        "name": "chroma_similarity",
+        "status": "unknown",
+        "value": 0.6065,
+        "target": null,
+        "threshold": null,
+        "explanation": "pitch-class similarity after DTW alignment; NOT melody verification",
+        "method_version": "chroma/cqt-dtw-cosine/1",
+        "diagnostic_only": true,
+        "details": {}
+      },
+      {
+        "name": "instrument:strings",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:strings='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      },
+      {
+        "name": "mood",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for mood='nostalgic'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      }
+    ],
+    "state_after": {
+      "schema_version": "intentflow.state/1",
+      "session_id": "synthetic_melody_100bpm-latest_only",
+      "original_audio_id": "synthetic_melody_100bpm.wav",
+      "original_audio_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+      "turn_index": 2,
+      "constraints": [
+        {
+          "key": "instrument:strings",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 1
+        },
+        {
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "mood",
+          "value": "nostalgic",
+          "priority": "preference",
+          "provenance_turn": 2
+        }
+      ],
+      "history": [
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "instrument:strings",
+          "old": null,
+          "new": {
+            "key": "instrument:strings",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "tempo_bpm",
+          "old": null,
+          "new": {
+            "key": "tempo_bpm",
+            "value": 100,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "melody",
+          "old": null,
+          "new": {
+            "key": "melody",
+            "value": true,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 2,
+          "action": "added",
+          "key": "mood",
+          "old": null,
+          "new": {
+            "key": "mood",
+            "value": "nostalgic",
+            "priority": "preference",
+            "provenance_turn": 2
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-04T12:04:32+00:00",
+    "generated": true
+  },
+  {
+    "session_id": "synthetic_melody_100bpm-latest_only",
+    "arm": "latest_only",
+    "turn": 3,
+    "request_text": "Add electronic percussion",
+    "patch": {
+      "request_text": "Add electronic percussion",
+      "operations": [
+        {
+          "op": "add_instrument",
+          "key": null,
+          "value": "electronic percussion",
+          "priority": "preference",
+          "force": false
+        }
+      ],
+      "clarification": null,
+      "parser": "rule/1"
+    },
+    "outcome_status": "applied",
+    "message": "",
+    "changes": {
+      "new": [
+        "instrument:electronic percussion"
+      ],
+      "overridden": [],
+      "released": [],
+      "unlocked": [],
+      "carried_over": [
+        "instrument:strings",
+        "tempo_bpm",
+        "melody",
+        "mood"
+      ]
+    },
+    "prompt": {
+      "mode": "latest_only",
+      "caption": "instrumental solo piano piece, with electronic percussion. Requested change: Add electronic percussion.",
+      "constraint_items": [
+        [
+          "instrument:electronic percussion",
+          "include"
+        ]
+      ],
+      "template_version": "caption/1"
+    },
+    "source_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/latest_only/turn_02/f53ed41a-c634-be37-b136-2a7ef709f67a.wav",
+    "source_sha256": "1defad5bf55efcef898431ce495bee188378db786172f7a94267397cb78de4c2",
+    "seed": 20261207,
+    "settings": {
+      "model": "acestep-v15-turbo",
+      "task_type": "cover",
+      "inference_steps": 8,
+      "shift": 3.0,
+      "infer_method": "ode",
+      "audio_cover_strength": 1.0,
+      "cover_noise_strength": 0.2,
+      "audio_format": "wav"
+    },
+    "generation": {
+      "status": "ok",
+      "backend": "ace-step/acestep-v15-turbo",
+      "is_mock": false,
+      "audio_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/latest_only/turn_03/7413314b-930a-3d97-24d8-cdd37db7a48c.wav",
+      "elapsed_s": 75.078,
+      "error": null,
+      "metadata": {
+        "model": "acestep-v15-turbo",
+        "seed_requested": 20261207,
+        "seed_used": 20261207,
+        "sample_rate": 48000,
+        "duration_s": 20.2,
+        "worker_elapsed_s": 75.03751612501219,
+        "time_costs": {
+          "dit_diffusion_time_cost": 30.123141050338745,
+          "dit_diffusion_per_step_time_cost": 3.765392631292343,
+          "dit_total_time_cost": 38.247212171554565,
+          "dit_sampler_mode": "euler",
+          "dit_offload_time_cost": 0.0,
+          "dit_vae_decode_time_cost": 8.122062921524048,
+          "pipeline_total_time": 38.247212171554565
+        }
+      }
+    },
+    "output_sha256": "245b7083c9e360f56319687cdd9f0980d755e1e9ee6c3da848f22641c1a528df",
+    "metrics": [
+      {
+        "name": "tempo_bpm",
+        "status": "pass",
+        "value": 99.38,
+        "target": 100,
+        "threshold": 5.0,
+        "explanation": "estimate 99.4 within \u00b15.0 of 100",
+        "method_version": "tempo/librosa-beat_track/1",
+        "diagnostic_only": false,
+        "details": {
+          "direct_error": 0.62,
+          "octave_error": 50.31
+        }
+      },
+      {
+        "name": "chroma_similarity",
+        "status": "unknown",
+        "value": 0.7588,
+        "target": null,
+        "threshold": null,
+        "explanation": "pitch-class similarity after DTW alignment; NOT melody verification",
+        "method_version": "chroma/cqt-dtw-cosine/1",
+        "diagnostic_only": true,
+        "details": {}
+      },
+      {
+        "name": "instrument:strings",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:strings='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      },
+      {
+        "name": "mood",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for mood='nostalgic'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      },
+      {
+        "name": "instrument:electronic percussion",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:electronic percussion='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      }
+    ],
+    "state_after": {
+      "schema_version": "intentflow.state/1",
+      "session_id": "synthetic_melody_100bpm-latest_only",
+      "original_audio_id": "synthetic_melody_100bpm.wav",
+      "original_audio_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+      "turn_index": 3,
+      "constraints": [
+        {
+          "key": "instrument:strings",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 1
+        },
+        {
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "mood",
+          "value": "nostalgic",
+          "priority": "preference",
+          "provenance_turn": 2
+        },
+        {
+          "key": "instrument:electronic percussion",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 3
+        }
+      ],
+      "history": [
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "instrument:strings",
+          "old": null,
+          "new": {
+            "key": "instrument:strings",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "tempo_bpm",
+          "old": null,
+          "new": {
+            "key": "tempo_bpm",
+            "value": 100,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "melody",
+          "old": null,
+          "new": {
+            "key": "melody",
+            "value": true,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 2,
+          "action": "added",
+          "key": "mood",
+          "old": null,
+          "new": {
+            "key": "mood",
+            "value": "nostalgic",
+            "priority": "preference",
+            "provenance_turn": 2
+          }
+        },
+        {
+          "turn": 3,
+          "action": "added",
+          "key": "instrument:electronic percussion",
+          "old": null,
+          "new": {
+            "key": "instrument:electronic percussion",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 3
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-04T12:05:48+00:00",
+    "generated": true
+  },
+  {
+    "session_id": "synthetic_melody_100bpm-structured",
+    "arm": "structured",
+    "turn": 1,
+    "request_text": "Add strings, keep the original melody at 100 BPM",
+    "patch": {
+      "request_text": "Add strings, keep the original melody at 100 BPM",
+      "operations": [
+        {
+          "op": "add_instrument",
+          "key": null,
+          "value": "strings",
+          "priority": "preference",
+          "force": false
+        },
+        {
+          "op": "set",
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "force": false
+        },
+        {
+          "op": "set",
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "force": false
+        }
+      ],
+      "clarification": null,
+      "parser": "rule/1"
+    },
+    "outcome_status": "applied",
+    "message": "",
+    "changes": {
+      "new": [
+        "instrument:strings",
+        "tempo_bpm",
+        "melody"
+      ],
+      "overridden": [],
+      "released": [],
+      "unlocked": [],
+      "carried_over": []
+    },
+    "prompt": {
+      "mode": "structured",
+      "caption": "instrumental solo piano piece, with strings, 100 BPM, faithful to the original melody. Requested change: Add strings, keep the original melody at 100 BPM.",
+      "constraint_items": [
+        [
+          "instrument:strings",
+          "include"
+        ],
+        [
+          "tempo_bpm",
+          100
+        ],
+        [
+          "melody",
+          true
+        ]
+      ],
+      "template_version": "caption/1"
+    },
+    "source_path": "examples/synthetic_melody_100bpm.wav",
+    "source_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+    "seed": 20261205,
+    "settings": {
+      "model": "acestep-v15-turbo",
+      "task_type": "cover",
+      "inference_steps": 8,
+      "shift": 3.0,
+      "infer_method": "ode",
+      "audio_cover_strength": 1.0,
+      "cover_noise_strength": 0.2,
+      "audio_format": "wav"
+    },
+    "generation": {
+      "status": "ok",
+      "backend": "ace-step/acestep-v15-turbo",
+      "is_mock": false,
+      "audio_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/structured/turn_01/28a6e44a-ef27-2347-13f8-f238daab8f7e.wav",
+      "elapsed_s": 68.224,
+      "error": null,
+      "metadata": {
+        "model": "acestep-v15-turbo",
+        "seed_requested": 20261205,
+        "seed_used": 20261205,
+        "sample_rate": 48000,
+        "duration_s": 20.2,
+        "worker_elapsed_s": 68.15461733308621,
+        "time_costs": {
+          "dit_diffusion_time_cost": 21.908739805221558,
+          "dit_diffusion_per_step_time_cost": 2.7385924756526947,
+          "dit_total_time_cost": 32.10751175880432,
+          "dit_sampler_mode": "euler",
+          "dit_offload_time_cost": 0.0,
+          "dit_vae_decode_time_cost": 10.19682788848877,
+          "pipeline_total_time": 32.10751175880432
+        }
+      }
+    },
+    "output_sha256": "3bd061cd50c3c879872434342a4d4462431201b0937d705927f20c57240ddc4f",
+    "metrics": [
+      {
+        "name": "tempo_bpm",
+        "status": "pass",
+        "value": 99.38,
+        "target": 100,
+        "threshold": 5.0,
+        "explanation": "estimate 99.4 within \u00b15.0 of 100",
+        "method_version": "tempo/librosa-beat_track/1",
+        "diagnostic_only": false,
+        "details": {
+          "direct_error": 0.62,
+          "octave_error": 50.31
+        }
+      },
+      {
+        "name": "chroma_similarity",
+        "status": "unknown",
+        "value": 0.6954,
+        "target": null,
+        "threshold": null,
+        "explanation": "pitch-class similarity after DTW alignment; NOT melody verification",
+        "method_version": "chroma/cqt-dtw-cosine/1",
+        "diagnostic_only": true,
+        "details": {}
+      },
+      {
+        "name": "instrument:strings",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:strings='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      }
+    ],
+    "state_after": {
+      "schema_version": "intentflow.state/1",
+      "session_id": "synthetic_melody_100bpm-structured",
+      "original_audio_id": "synthetic_melody_100bpm.wav",
+      "original_audio_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+      "turn_index": 1,
+      "constraints": [
+        {
+          "key": "instrument:strings",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 1
+        },
+        {
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "provenance_turn": 1
+        }
+      ],
+      "history": [
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "instrument:strings",
+          "old": null,
+          "new": {
+            "key": "instrument:strings",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "tempo_bpm",
+          "old": null,
+          "new": {
+            "key": "tempo_bpm",
+            "value": 100,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "melody",
+          "old": null,
+          "new": {
+            "key": "melody",
+            "value": true,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-04T12:06:57+00:00",
+    "generated": true
+  },
+  {
+    "session_id": "synthetic_melody_100bpm-structured",
+    "arm": "structured",
+    "turn": 2,
+    "request_text": "Make it nostalgic",
+    "patch": {
+      "request_text": "Make it nostalgic",
+      "operations": [
+        {
+          "op": "set",
+          "key": "mood",
+          "value": "nostalgic",
+          "priority": "preference",
+          "force": false
+        }
+      ],
+      "clarification": null,
+      "parser": "rule/1"
+    },
+    "outcome_status": "applied",
+    "message": "",
+    "changes": {
+      "new": [
+        "mood"
+      ],
+      "overridden": [],
+      "released": [],
+      "unlocked": [],
+      "carried_over": [
+        "instrument:strings",
+        "tempo_bpm",
+        "melody"
+      ]
+    },
+    "prompt": {
+      "mode": "structured",
+      "caption": "instrumental solo piano piece, with strings, 100 BPM, faithful to the original melody, nostalgic mood. Requested change: Make it nostalgic.",
+      "constraint_items": [
+        [
+          "instrument:strings",
+          "include"
+        ],
+        [
+          "tempo_bpm",
+          100
+        ],
+        [
+          "melody",
+          true
+        ],
+        [
+          "mood",
+          "nostalgic"
+        ]
+      ],
+      "template_version": "caption/1"
+    },
+    "source_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/structured/turn_01/28a6e44a-ef27-2347-13f8-f238daab8f7e.wav",
+    "source_sha256": "3bd061cd50c3c879872434342a4d4462431201b0937d705927f20c57240ddc4f",
+    "seed": 20261206,
+    "settings": {
+      "model": "acestep-v15-turbo",
+      "task_type": "cover",
+      "inference_steps": 8,
+      "shift": 3.0,
+      "infer_method": "ode",
+      "audio_cover_strength": 1.0,
+      "cover_noise_strength": 0.2,
+      "audio_format": "wav"
+    },
+    "generation": {
+      "status": "ok",
+      "backend": "ace-step/acestep-v15-turbo",
+      "is_mock": false,
+      "audio_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/structured/turn_02/24b4df95-3cac-5ce3-e2e6-016b411fe707.wav",
+      "elapsed_s": 119.148,
+      "error": null,
+      "metadata": {
+        "model": "acestep-v15-turbo",
+        "seed_requested": 20261206,
+        "seed_used": 20261206,
+        "sample_rate": 48000,
+        "duration_s": 20.2,
+        "worker_elapsed_s": 119.09866116708145,
+        "time_costs": {
+          "dit_diffusion_time_cost": 379.6827919483185,
+          "dit_diffusion_per_step_time_cost": 47.46034899353981,
+          "dit_total_time_cost": 393.5704154968262,
+          "dit_sampler_mode": "euler",
+          "dit_offload_time_cost": 0.0,
+          "dit_vae_decode_time_cost": 13.88611388206482,
+          "pipeline_total_time": 393.5704154968262
+        }
+      }
+    },
+    "output_sha256": "5f10233e9f5ef2d5dcf5906984e2bb36f63d8093810482847ff10066046d3c08",
+    "metrics": [
+      {
+        "name": "tempo_bpm",
+        "status": "pass",
+        "value": 99.38,
+        "target": 100,
+        "threshold": 5.0,
+        "explanation": "estimate 99.4 within \u00b15.0 of 100",
+        "method_version": "tempo/librosa-beat_track/1",
+        "diagnostic_only": false,
+        "details": {
+          "direct_error": 0.62,
+          "octave_error": 50.31
+        }
+      },
+      {
+        "name": "chroma_similarity",
+        "status": "unknown",
+        "value": 0.5946,
+        "target": null,
+        "threshold": null,
+        "explanation": "pitch-class similarity after DTW alignment; NOT melody verification",
+        "method_version": "chroma/cqt-dtw-cosine/1",
+        "diagnostic_only": true,
+        "details": {}
+      },
+      {
+        "name": "instrument:strings",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:strings='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      },
+      {
+        "name": "mood",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for mood='nostalgic'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      }
+    ],
+    "state_after": {
+      "schema_version": "intentflow.state/1",
+      "session_id": "synthetic_melody_100bpm-structured",
+      "original_audio_id": "synthetic_melody_100bpm.wav",
+      "original_audio_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+      "turn_index": 2,
+      "constraints": [
+        {
+          "key": "instrument:strings",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 1
+        },
+        {
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "mood",
+          "value": "nostalgic",
+          "priority": "preference",
+          "provenance_turn": 2
+        }
+      ],
+      "history": [
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "instrument:strings",
+          "old": null,
+          "new": {
+            "key": "instrument:strings",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "tempo_bpm",
+          "old": null,
+          "new": {
+            "key": "tempo_bpm",
+            "value": 100,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "melody",
+          "old": null,
+          "new": {
+            "key": "melody",
+            "value": true,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 2,
+          "action": "added",
+          "key": "mood",
+          "old": null,
+          "new": {
+            "key": "mood",
+            "value": "nostalgic",
+            "priority": "preference",
+            "provenance_turn": 2
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-04T12:18:02+00:00",
+    "generated": true
+  },
+  {
+    "session_id": "synthetic_melody_100bpm-structured",
+    "arm": "structured",
+    "turn": 3,
+    "request_text": "Add electronic percussion",
+    "patch": {
+      "request_text": "Add electronic percussion",
+      "operations": [
+        {
+          "op": "add_instrument",
+          "key": null,
+          "value": "electronic percussion",
+          "priority": "preference",
+          "force": false
+        }
+      ],
+      "clarification": null,
+      "parser": "rule/1"
+    },
+    "outcome_status": "applied",
+    "message": "",
+    "changes": {
+      "new": [
+        "instrument:electronic percussion"
+      ],
+      "overridden": [],
+      "released": [],
+      "unlocked": [],
+      "carried_over": [
+        "instrument:strings",
+        "tempo_bpm",
+        "melody",
+        "mood"
+      ]
+    },
+    "prompt": {
+      "mode": "structured",
+      "caption": "instrumental solo piano piece, with strings, electronic percussion, 100 BPM, faithful to the original melody, nostalgic mood. Requested change: Add electronic percussion.",
+      "constraint_items": [
+        [
+          "instrument:strings",
+          "include"
+        ],
+        [
+          "tempo_bpm",
+          100
+        ],
+        [
+          "melody",
+          true
+        ],
+        [
+          "mood",
+          "nostalgic"
+        ],
+        [
+          "instrument:electronic percussion",
+          "include"
+        ]
+      ],
+      "template_version": "caption/1"
+    },
+    "source_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/structured/turn_02/24b4df95-3cac-5ce3-e2e6-016b411fe707.wav",
+    "source_sha256": "5f10233e9f5ef2d5dcf5906984e2bb36f63d8093810482847ff10066046d3c08",
+    "seed": 20261207,
+    "settings": {
+      "model": "acestep-v15-turbo",
+      "task_type": "cover",
+      "inference_steps": 8,
+      "shift": 3.0,
+      "infer_method": "ode",
+      "audio_cover_strength": 1.0,
+      "cover_noise_strength": 0.2,
+      "audio_format": "wav"
+    },
+    "generation": {
+      "status": "ok",
+      "backend": "ace-step/acestep-v15-turbo",
+      "is_mock": false,
+      "audio_path": "results/runs/20261204T120050Z_pilot-3arm/synthetic_melody_100bpm/structured/turn_03/7e058ff8-2297-538c-1ca2-afa13a4ac17b.wav",
+      "elapsed_s": 93.504,
+      "error": null,
+      "metadata": {
+        "model": "acestep-v15-turbo",
+        "seed_requested": 20261207,
+        "seed_used": 20261207,
+        "sample_rate": 48000,
+        "duration_s": 20.2,
+        "worker_elapsed_s": 93.45862195803784,
+        "time_costs": {
+          "dit_diffusion_time_cost": 27.67120885848999,
+          "dit_diffusion_per_step_time_cost": 3.458901107311249,
+          "dit_total_time_cost": 1008.8620541095734,
+          "dit_sampler_mode": "euler",
+          "dit_offload_time_cost": 0.0,
+          "dit_vae_decode_time_cost": 981.1875638961792,
+          "pipeline_total_time": 1008.8620541095734
+        }
+      }
+    },
+    "output_sha256": "cd15ed5fbd3e05e2d539c58050eecda19663a2d160d7c956a2fea00c2ac8863b",
+    "metrics": [
+      {
+        "name": "tempo_bpm",
+        "status": "pass",
+        "value": 99.38,
+        "target": 100,
+        "threshold": 5.0,
+        "explanation": "estimate 99.4 within \u00b15.0 of 100",
+        "method_version": "tempo/librosa-beat_track/1",
+        "diagnostic_only": false,
+        "details": {
+          "direct_error": 0.62,
+          "octave_error": 50.31
+        }
+      },
+      {
+        "name": "chroma_similarity",
+        "status": "unknown",
+        "value": 0.7327,
+        "target": null,
+        "threshold": null,
+        "explanation": "pitch-class similarity after DTW alignment; NOT melody verification",
+        "method_version": "chroma/cqt-dtw-cosine/1",
+        "diagnostic_only": true,
+        "details": {}
+      },
+      {
+        "name": "instrument:strings",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:strings='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      },
+      {
+        "name": "mood",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for mood='nostalgic'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      },
+      {
+        "name": "instrument:electronic percussion",
+        "status": "unknown",
+        "value": null,
+        "target": null,
+        "threshold": null,
+        "explanation": "requires listening: no validated automatic evaluator for instrument:electronic percussion='include'",
+        "method_version": "manual/1",
+        "diagnostic_only": false,
+        "details": {}
+      }
+    ],
+    "state_after": {
+      "schema_version": "intentflow.state/1",
+      "session_id": "synthetic_melody_100bpm-structured",
+      "original_audio_id": "synthetic_melody_100bpm.wav",
+      "original_audio_sha256": "bb8f7ce8835b9ec72c25de0782c5762b83c0c0165993f47c09d6efae2339b7e8",
+      "turn_index": 3,
+      "constraints": [
+        {
+          "key": "instrument:strings",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 1
+        },
+        {
+          "key": "tempo_bpm",
+          "value": 100,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "melody",
+          "value": true,
+          "priority": "locked",
+          "provenance_turn": 1
+        },
+        {
+          "key": "mood",
+          "value": "nostalgic",
+          "priority": "preference",
+          "provenance_turn": 2
+        },
+        {
+          "key": "instrument:electronic percussion",
+          "value": "include",
+          "priority": "preference",
+          "provenance_turn": 3
+        }
+      ],
+      "history": [
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "instrument:strings",
+          "old": null,
+          "new": {
+            "key": "instrument:strings",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "tempo_bpm",
+          "old": null,
+          "new": {
+            "key": "tempo_bpm",
+            "value": 100,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 1,
+          "action": "added",
+          "key": "melody",
+          "old": null,
+          "new": {
+            "key": "melody",
+            "value": true,
+            "priority": "locked",
+            "provenance_turn": 1
+          }
+        },
+        {
+          "turn": 2,
+          "action": "added",
+          "key": "mood",
+          "old": null,
+          "new": {
+            "key": "mood",
+            "value": "nostalgic",
+            "priority": "preference",
+            "provenance_turn": 2
+          }
+        },
+        {
+          "turn": 3,
+          "action": "added",
+          "key": "instrument:electronic percussion",
+          "old": null,
+          "new": {
+            "key": "instrument:electronic percussion",
+            "value": "include",
+            "priority": "preference",
+            "provenance_turn": 3
+          }
+        }
+      ]
+    },
+    "created_at": "2026-12-04T12:35:40+00:00",
+    "generated": true
+  }
+]

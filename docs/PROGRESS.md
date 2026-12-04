@@ -50,7 +50,33 @@ Latest full check: `python -m pytest -q` -> 122 passed, 1 skipped (real test, op
 - Command (equivalent to `intentflow smoke --real`): worker run directly via
   `uv run --project .upstream/ACE-Step-1.5 python scripts/ace_worker.py --project-root ... --device auto`.
 
+## Real pilot runs (all local, $0, every run reported)
+| Run | Scope | Edits | Status | Sanitized artifacts |
+|---|---|---|---|---|
+| pilot-v1 (11:24Z) | C major 100 BPM x {latest_only, structured} | 6/6 | complete | `results/pilot-v1/` |
+| pilot-v2 (11:36Z) | A minor 84 + D major 120 x {latest_only, structured} | 12/12 | complete | `results/pilot-v2/` |
+| pilot-fullhistory (11:54Z) | C major x {full_history} (separate process) | 3/3 | complete | `results/pilot-fullhistory/` |
+| pilot-3arm (12:12Z) | C major x all 3 arms in one process | 9/9 | complete | `results/pilot-3arm/` |
+
+Mean wall time per edit ~79 s (pilot-v1). Model load after download ~60-120 s.
+
+### Reproducibility finding (corrected after pilot-3arm)
+- Within one worker process, identical requests (caption, seed, source hash, settings) are
+  byte-identical (every paired turn-1 across arms in v1, v2, 3arm).
+- Across processes: pilot-fullhistory (11:54Z) and pilot-3arm reproduce each other **byte-for-byte**
+  for all three full-history turns (`3bd061cd50`, `c650ae46f6`, `5e3ad74c0e`), and pilot-3arm's
+  turn 1 equals pilot-fullhistory's turn 1 for all arms.
+- **pilot-v1 is the outlier**: its turn-1 output (`938ccd8e0b`, tempo est. 184.6) differs from
+  every later process given identical inputs (99.4 BPM). pilot-v1 was the first process after
+  checkpoint download/model-code sync; the cause is NOT diagnosed. An earlier version of this log
+  (commit ffb2c19 message) wrongly concluded outputs differ across all processes.
+- Consequence: pilot-v1 later turns are not comparable with pilot-3arm (different T1 source).
+  Within-run arm comparisons remain matched.
+
+Timing note: pilot-3arm edits took 66-119 s each in the worker log, but the run took ~55 min overall
+because of heavy memory swapping on the machine (other applications); no failures occurred.
+
 ## Next actions
-1. Finish smoke test; listen/inspect output, record timing, tune cover strength only if output is unusable.
-2. Real pilot: 1 composition x 2 arms x 3 turns = 6 edits (`pilot --real --max-edits 6`).
-3. README results section from actual artifacts; final audit.
+1. Human listening with `intentflow listening-sheet <run>` (instruments/mood are unverified).
+2. Replace synthetic originals with a user-owned recording.
+3. Repeat runs with several seeds per arm to estimate run-to-run variance before any comparison.
