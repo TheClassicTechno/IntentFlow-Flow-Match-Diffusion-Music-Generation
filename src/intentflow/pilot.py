@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -196,9 +197,20 @@ def run_pilot(
 
 CSV_FIELDS = [
     "composition", "arm", "turn", "request", "generated", "is_mock", "seed", "elapsed_s",
-    "new", "carried_over", "overridden", "tempo_status", "tempo_est", "tempo_target",
+    "new", "carried_over", "overridden", "prompt_coverage", "tempo_status", "tempo_est",
+    "tempo_target",
     "chroma_vs_original", "manual_unknown", "caption",
 ]  # fmt: skip
+
+
+def prompt_coverage(rec: dict[str, Any]) -> tuple[int, int]:
+    """How many intended active constraints (key and value) actually appear in the prompt.
+
+    This measures *state retention in what the model was told*, not acoustic adherence.
+    """
+    intended = {(c["key"], json.dumps(c["value"])) for c in rec["state_after"]["constraints"]}
+    sent = {(k, json.dumps(v)) for k, v in rec["prompt"]["constraint_items"]}
+    return len(intended & sent), len(intended)
 
 
 def collect_rows(run_dir: Path) -> list[dict[str, Any]]:
@@ -213,6 +225,7 @@ def collect_rows(run_dir: Path) -> list[dict[str, Any]]:
             tempo = metrics.get("tempo_bpm", {})
             chroma = metrics.get("chroma_similarity", {})
             manual = [m for m in rec["metrics"] if m["method_version"].startswith("manual")]
+            covered, total = prompt_coverage(rec)
             rows.append({
                 "composition": traj["composition"],
                 "arm": traj["arm"],
@@ -225,6 +238,7 @@ def collect_rows(run_dir: Path) -> list[dict[str, Any]]:
                 "new": ";".join(rec["changes"].get("new", [])),
                 "carried_over": ";".join(rec["changes"].get("carried_over", [])),
                 "overridden": ";".join(rec["changes"].get("overridden", [])),
+                "prompt_coverage": f"{covered}/{total}",
                 "tempo_status": tempo.get("status"),
                 "tempo_est": tempo.get("value"),
                 "tempo_target": tempo.get("target"),
@@ -267,13 +281,18 @@ def write_summary(run_dir: Path) -> tuple[Path, Path]:
         "mood were not automatically verified (manual listening required). Latest-only is "
         "a weak baseline; it is not evidence against full-history conversation memory.",
         "",
-        "| composition | arm | turn | tempo (est/target) | tempo status | chroma vs original "
-        "| new | carried over | overridden |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "`prompt coverage` = intended active constraints actually present in that arm's prompt "
+        "(state retention in model input; NOT proof the audio obeys them). `new` / `intended "
+        "carry-over` / `overridden` describe the user's cumulative intent, identical across arms.",
+        "",
+        "| composition | arm | turn | prompt coverage | tempo (est/target) | tempo status "
+        "| chroma vs original | new | intended carry-over | overridden |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
         lines.append(
-            f"| {r['composition']} | {r['arm']} | {r['turn']} | {r['tempo_est']}/"
+            f"| {r['composition']} | {r['arm']} | {r['turn']} | {r['prompt_coverage']} | "
+            f"{r['tempo_est']}/"
             f"{r['tempo_target']} | {r['tempo_status']} | {r['chroma_vs_original']} | "
             f"{r['new'] or '-'} | {r['carried_over'] or '-'} | {r['overridden'] or '-'} |"
         )

@@ -103,3 +103,15 @@ def test_cli_edit_with_mock_session(tmp_path, capsys):
     assert code == 0
     assert "instrument:strings" in capsys.readouterr().out
     assert (session / "turn_01" / "record.json").is_file()
+
+
+def test_prompt_coverage_distinguishes_arms(config_path, tmp_path):
+    run = run_pilot(PilotConfig.load(config_path), MockGenerator(), tmp_path / "run",
+                    max_edits=6, evaluator=None)  # fmt: skip
+    rows = {(r["arm"], r["turn"]): r for r in csv.DictReader((run / "results.csv").open())}
+    assert (
+        rows[("latest_only", "1")]["prompt_coverage"]
+        == rows[("structured", "1")]["prompt_coverage"]
+    )
+    assert rows[("latest_only", "3")]["prompt_coverage"] == "1/4"
+    assert rows[("structured", "3")]["prompt_coverage"] == "4/4"

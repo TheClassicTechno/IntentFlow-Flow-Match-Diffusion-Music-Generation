@@ -1,0 +1,97 @@
+{
+  "schema": "intentflow.pilot/1",
+  "label": "pilot-v1",
+  "created_at": "2026-12-04T11:26:19+00:00",
+  "intentflow_commit": "b26925de571c049226190c6ee4be1a5601cb01b7",
+  "backend": "ace-step/acestep-v15-turbo",
+  "is_mock": false,
+  "backend_info": {
+    "ok": true,
+    "load_s": 122.74337595817633,
+    "status": "model on mps; MLX DiT + MLX VAE active; float32 (paths removed)"
+  },
+  "source_policy": "previous_output_same_arm",
+  "candidates_per_turn": 1,
+  "retry_policy": "none",
+  "settings": {
+    "model": "acestep-v15-turbo",
+    "task_type": "cover",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode",
+    "audio_cover_strength": 1.0,
+    "cover_noise_strength": 0.2,
+    "audio_format": "wav"
+  },
+  "base_seed": 20261204,
+  "arms": [
+    "latest_only",
+    "structured"
+  ],
+  "compositions": [
+    {
+      "id": "synthetic_melody_100bpm",
+      "path": "examples/synthetic_melody_100bpm.wav",
+      "provenance": "synthetic original tune rendered by intentflow.audio_fixtures (additive tones; not a human performance)",
+      "known_bpm": 100,
+      "requests": [
+        "Add strings, keep the original melody at 100 BPM",
+        "Make it nostalgic",
+        "Add electronic percussion"
+      ]
+    }
+  ],
+  "trajectories": [
+    {
+      "composition": "synthetic_melody_100bpm",
+      "arm": "latest_only",
+      "turns": [
+        {
+          "turn": 1,
+          "generated": true,
+          "status": "applied",
+          "error": null
+        },
+        {
+          "turn": 2,
+          "generated": true,
+          "status": "applied",
+          "error": null
+        },
+        {
+          "turn": 3,
+          "generated": true,
+          "status": "applied",
+          "error": null
+        }
+      ],
+      "status": "complete"
+    },
+    {
+      "composition": "synthetic_melody_100bpm",
+      "arm": "structured",
+      "turns": [
+        {
+          "turn": 1,
+          "generated": true,
+          "status": "applied",
+          "error": null
+        },
+        {
+          "turn": 2,
+          "generated": true,
+          "status": "applied",
+          "error": null
+        },
+        {
+          "turn": 3,
+          "generated": true,
+          "status": "applied",
+          "error": null
+        }
+      ],
+      "status": "complete"
+    }
+  ],
+  "finished_at": "2026-12-04T11:34:18+00:00"
+}
