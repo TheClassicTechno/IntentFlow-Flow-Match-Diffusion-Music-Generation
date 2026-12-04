@@ -99,3 +99,15 @@ def test_evaluate_reports_manual_unknowns_for_instruments_and_mood(tmp_path):
     assert results["mood"].status == "unknown"
     assert results["instrument:strings (absent)"].status == "unknown"
     assert results["chroma_similarity"].diagnostic_only
+
+
+@pytest.mark.parametrize("name", ["c_major_100", "a_minor_84", "d_major_120"])
+def test_registered_tunes_are_32_beats_and_read_at_known_tempo(tmp_path, name):
+    from intentflow.audio_fixtures import SR, TUNES, render_tune
+
+    notes, bpm, _ = TUNES[name]
+    assert sum(d for _, d in notes) == 32
+    audio = render_tune(name)
+    assert 15 <= len(audio) / SR <= 30
+    result = tempo_check(write_wav(tmp_path / f"{name}.wav", audio), bpm)
+    assert result.status != "fail", result.explanation

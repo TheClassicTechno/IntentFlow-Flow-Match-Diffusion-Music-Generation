@@ -27,6 +27,44 @@ DEMO_MELODY: tuple[tuple[int, float], ...] = (
 )  # fmt: skip
 
 
+# Original 8-bar tune in A minor, 4/4 (bass alternates A2/E2).
+MINOR_MELODY: tuple[tuple[int, float], ...] = (
+    (69, 1.5), (72, 0.5), (71, 1), (69, 1),
+    (67, 1), (69, 1), (64, 2),
+    (65, 1), (67, 1), (69, 1), (72, 1),
+    (71, 3), (64, 1),
+    (69, 1.5), (72, 0.5), (76, 1), (74, 1),
+    (72, 1), (71, 1), (69, 2),
+    (67, 1), (65, 1), (64, 1), (71, 1),
+    (69, 4),
+)  # fmt: skip
+
+# Original 8-bar tune in D major, 4/4 (bass alternates D3/A2).
+MAJOR_MELODY: tuple[tuple[int, float], ...] = (
+    (74, 0.5), (76, 0.5), (78, 1), (81, 1), (78, 1),
+    (76, 1), (74, 1), (69, 2),
+    (71, 1), (74, 1), (79, 1), (78, 1),
+    (76, 4),
+    (74, 0.5), (76, 0.5), (78, 1), (81, 1), (83, 1),
+    (81, 1), (78, 1), (76, 2),
+    (79, 1), (78, 1), (76, 1), (73, 1),
+    (74, 4),
+)  # fmt: skip
+
+# name -> (notes, bpm, (bass root bar A, bass root bar B))
+TUNES: dict[str, tuple[tuple[tuple[int, float], ...], float, tuple[int, int]]] = {
+    "c_major_100": (DEMO_MELODY, 100.0, (48, 43)),
+    "a_minor_84": (MINOR_MELODY, 84.0, (45, 40)),
+    "d_major_120": (MAJOR_MELODY, 120.0, (50, 45)),
+}
+
+
+def render_tune(name: str, sr: int = SR) -> np.ndarray:
+    """Render a registered original tune at its known tempo."""
+    notes, bpm, roots = TUNES[name]
+    return render_melody(notes, bpm=bpm, sr=sr, roots=roots)
+
+
 def midi_to_hz(pitch: float) -> float:
     return 440.0 * 2.0 ** ((pitch - 69) / 12)
 
@@ -44,6 +82,7 @@ def render_melody(
     bpm: float = 100.0,
     sr: int = SR,
     accompaniment: bool = True,
+    roots: tuple[int, int] = (48, 43),
 ) -> np.ndarray:
     """Render ``notes`` at ``bpm``; optional root-note bass on every beat for a clear pulse."""
     beat = 60.0 / bpm
@@ -57,7 +96,7 @@ def render_melody(
         pos += dur
     if accompaniment:
         for b in range(int(total_beats)):
-            root = 48 if (b // 4) % 2 == 0 else 43  # C3 / G2 alternating per bar
+            root = roots[(b // 4) % 2]  # alternate bass root per bar
             tone = 0.5 * piano_tone(midi_to_hz(root), beat * 0.9, sr)
             start = int(b * beat * sr)
             out[start : start + len(tone)] += tone[: len(out) - start]

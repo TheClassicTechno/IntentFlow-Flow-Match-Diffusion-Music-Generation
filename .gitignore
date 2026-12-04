@@ -27,3 +27,10 @@ results/runs/**/tmp/
 
 # OS
 .DS_Store
+
+# Local raw run data (absolute paths; sanitized copies live in results/<label>/)
+.cache/
+results/runs/
+results/smoke/
+results/sessions/
+results/*.log
