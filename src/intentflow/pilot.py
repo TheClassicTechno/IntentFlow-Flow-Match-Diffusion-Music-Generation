@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -308,3 +309,33 @@ def write_summary(run_dir: Path) -> tuple[Path, Path]:
     md_path = run_dir / "pilot_summary.md"
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return csv_path, md_path
+
+
+def _strip_root(obj: Any, root: str) -> Any:
+    if isinstance(obj, str):
+        return obj.replace(root, "")
+    if isinstance(obj, dict):
+        return {k: _strip_root(v, root) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_strip_root(v, root) for v in obj]
+    return obj
+
+
+def export_run(run_dir: Path, dest: Path, repo_root: Path = REPO_ROOT) -> Path:
+    """Copy a run's summary/CSV/manifest/records to ``dest`` with absolute paths removed.
+
+    Audio is not copied (large; keep local or publish deliberately).
+    """
+    root = str(repo_root.resolve()) + os.sep
+    write_summary(run_dir)
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in ("pilot_summary.md", "results.csv"):
+        (dest / name).write_text(_strip_root((run_dir / name).read_text(), root))
+    manifest = read_json(run_dir / "manifest.json")
+    info = manifest.get("backend_info") or {}
+    manifest["backend_info"] = {"ok": info.get("ok"), "load_s": info.get("load_s"),
+                                "status": "paths removed"}  # fmt: skip
+    atomic_write_json(dest / "manifest.json", _strip_root(manifest, root))
+    records = [read_json(p) for p in sorted(run_dir.glob("*/*/turn_*/record.json"))]
+    atomic_write_json(dest / "turn_records.json", _strip_root(records, root))
+    return dest

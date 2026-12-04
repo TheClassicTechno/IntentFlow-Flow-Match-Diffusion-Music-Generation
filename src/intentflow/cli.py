@@ -157,6 +157,14 @@ def cmd_summarize(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export(args: argparse.Namespace) -> int:
+    from .pilot import export_run
+
+    dest = export_run(Path(args.run_dir), Path(args.dest))
+    print(f"exported sanitized artifacts to {dest}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="intentflow", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)  # fmt: skip
@@ -205,6 +213,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("summarize", help="rebuild results.csv and pilot_summary.md")
     p.add_argument("run_dir")
     p.set_defaults(func=cmd_summarize)
+
+    p = sub.add_parser("export", help="copy a run's metadata with absolute paths removed")
+    p.add_argument("run_dir")
+    p.add_argument("dest")
+    p.set_defaults(func=cmd_export)
     return ap
 
 

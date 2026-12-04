@@ -115,3 +115,14 @@ def test_prompt_coverage_distinguishes_arms(config_path, tmp_path):
     )
     assert rows[("latest_only", "3")]["prompt_coverage"] == "1/4"
     assert rows[("structured", "3")]["prompt_coverage"] == "4/4"
+
+
+def test_export_removes_absolute_paths(config_path, tmp_path):
+    from intentflow.pilot import export_run
+
+    run = run_pilot(PilotConfig.load(config_path), MockGenerator(), tmp_path / "run",
+                    max_edits=6, evaluator=None)  # fmt: skip
+    dest = export_run(run, tmp_path / "export", repo_root=tmp_path)
+    for f in dest.iterdir():
+        assert str(tmp_path) not in f.read_text(), f.name
+    assert len(json.loads((dest / "turn_records.json").read_text())) == 6
