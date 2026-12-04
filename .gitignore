@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Secrets
+.env
+
+# Upstream runtime, model weights and checkpoints (never commit)
+.upstream/
+checkpoints/
+*.safetensors
+*.ckpt
+*.pt
+*.bin
+
+# Run artifacts: audio is large; manifests/summaries are whitelisted below
+results/**/*.wav
+results/**/*.flac
+results/**/*.mp3
+results/runs/**/tmp/
+
+# OS
+.DS_Store
