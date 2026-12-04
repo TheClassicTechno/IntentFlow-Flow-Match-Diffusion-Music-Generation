@@ -112,7 +112,7 @@ local (gitignored) and can be regenerated with the commands above.
 **Setup.** Three synthetic originals (C major 100 BPM, A minor 84 BPM, D major 120 BPM; 17–24 s) ×
 the trajectory *add strings + keep melody at the known BPM → make it nostalgic → add electronic
 percussion*. Each arm edits its own previous output. Matched seeds/settings; 1 candidate, no retries.
-**30 real generated edits**, 0 failures.
+**30 real generated edits**, 0 failures (plus 9 on the author's own recording, below).
 
 **1. State retention in the model input (what the system is built to guarantee).**
 "Prompt coverage" counts the intended active constraints that actually reached the model:
@@ -142,6 +142,14 @@ sheet). On this trajectory structured and full-history prompts carry the same co
 removals or overrides), so this pilot **cannot distinguish structured state from full-history
 memory**; that needs trajectories with removals/overrides, which the CPU tests cover but no real
 run has yet.
+
+**Own recording (real piano).** The same 3-arm trajectory on the first 30 s of the author's own
+piano recording (`user_assign8`, ~108 BPM; audio not in the repo): 9/9 edits generated. Tempo
+within ±5 BPM: turn 1 passed in all arms (112.4, shared output). Turn 2: all three arms read 117.5
+(fail). Turn 3: structured passed (107.7), latest-only failed (152.0), and full-history failed (78.3).
+Tempo drifts more on the real recording than on the synthetic tunes, and full-history failing where
+structured passed is a single data point. Both are noted, not interpreted. Artifacts:
+`results/pilot-user-assign8/`.
 
 **3. Reproducibility.** Identical requests are byte-identical within a worker process, and two
 separate processes (pilot-fullhistory and pilot-3arm) reproduced each other byte-for-byte. The very
