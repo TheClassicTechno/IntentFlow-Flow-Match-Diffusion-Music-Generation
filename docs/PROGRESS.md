@@ -40,7 +40,15 @@ Latest full check: `python -m pytest -q` -> 122 passed, 1 skipped (real test, op
 `ruff check .` -> clean; `ruff format --check .` -> clean.
 
 ## Real inference status
-- Smoke test: IN PROGRESS (checkpoint auto-download from HuggingFace `ACE-Step/Ace-Step1.5`).
+- **Smoke test: PASSED (real, local, 2026-12-04 03:23 PST).** Checkpoints (9.4 GB) auto-downloaded
+  from HuggingFace `ACE-Step/Ace-Step1.5`. Worker status: model on `mps`, MLX DiT + MLX VAE active,
+  float32. Load 620 s (incl. download). One cover generation (seed 1234, caption
+  "instrumental solo piano piece, with strings..."): pipeline 46.7 s (diffusion 34.6 s = 4.3 s/step,
+  VAE decode 12.1 s), 87.4 s wall. Output: 20.2 s, 48 kHz stereo, peak 0.89, decodes.
+  Tempo check: 99.4 BPM vs 100 -> pass. Chroma vs original: 0.694 (diagnostic).
+  Whether strings are audible: **unknown (not yet listened to)**.
+- Command (equivalent to `intentflow smoke --real`): worker run directly via
+  `uv run --project .upstream/ACE-Step-1.5 python scripts/ace_worker.py --project-root ... --device auto`.
 
 ## Next actions
 1. Finish smoke test; listen/inspect output, record timing, tune cover strength only if output is unusable.
