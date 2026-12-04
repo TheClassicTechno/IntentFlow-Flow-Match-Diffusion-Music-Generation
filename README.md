@@ -103,7 +103,51 @@ music and can't be mixed into a real session.
 
 ## Results
 
-_Pending real pilot run — see `docs/PROGRESS.md`._
+All numbers below come from real ACE-Step 1.5 generations run locally on an Apple M5 (MPS + MLX),
+**$0 cloud spend**. Every run is reported; nothing was regenerated selectively. Sanitized manifests,
+per-turn records (prompts, seeds, settings, source/output hashes, timings, metrics) and CSVs are in
+`results/pilot-v1/`, `results/pilot-v2/`, `results/pilot-fullhistory/`, `results/pilot-3arm/`. Audio stays
+local (gitignored) and can be regenerated with the commands above.
+
+**Setup.** Three synthetic originals (C major 100 BPM, A minor 84 BPM, D major 120 BPM; 17–24 s) ×
+the trajectory *add strings + keep melody at the known BPM → make it nostalgic → add electronic
+percussion*. Each arm edits its own previous output. Matched seeds/settings; 1 candidate, no retries.
+**30 real generated edits**, 0 failures.
+
+**1. State retention in the model input (what the system is built to guarantee).**
+"Prompt coverage" counts the intended active constraints that actually reached the model:
+
+| turn | latest-only | structured | full-history |
+|---|---|---|---|
+| 1 | 3/3 | 3/3 | 3/3 |
+| 2 | 1/4 | 4/4 | 4/4 |
+| 3 | 1/5 | 5/5 | 5/5 |
+
+This is by construction, and it says nothing yet about whether the audio obeys the constraints.
+
+**2. Acoustic check (tempo, the one objective check), turns 2–3 where the arms' prompts differ.**
+
+| arm | tempo within ±5 BPM of the turn-1 target |
+|---|---|
+| latest-only | 6 pass / 2 fail (n=8; both fails at turn 3: 60.1 vs 84, 184.6 vs 120) |
+| structured | 8 pass / 0 fail (n=8) |
+| full-history | 2 pass / 0 fail (n=2, one composition) |
+
+Read this as a **preliminary observation, not a finding**: 3 synthetic compositions, one seed
+schedule, correlated turns, no significance testing. The tempo fails could be seed noise; within-run
+arms share turn 1, but a run-to-run discrepancy was observed (see below). Chroma similarity to the
+original (diagnostic only) shows **no consistent difference** between arms. Instruments and mood
+were **not verified** — that needs listening (`intentflow listening-sheet <run>` makes a blinded
+sheet). On this trajectory structured and full-history prompts carry the same constraints (no
+removals or overrides), so this pilot **cannot distinguish structured state from full-history
+memory**; that needs trajectories with removals/overrides, which the CPU tests cover but no real
+run has yet.
+
+**3. Reproducibility.** Identical requests are byte-identical within a worker process, and two
+separate processes (pilot-fullhistory and pilot-3arm) reproduced each other byte-for-byte. The very
+first run after the checkpoint download (pilot-v1) is an outlier: its turn-1 output differs from all
+later runs given identical inputs (cause not diagnosed). Generation time was ~66–119 s per 20 s edit
+on the M5 (8 turbo steps ≈ 35 s of diffusion + VAE decode).
 
 ## Limitations
 
@@ -116,7 +160,8 @@ _Pending real pilot run — see `docs/PROGRESS.md`._
 * **Instruments and mood are not automatically verified**; they require listening.
 * **State retention ≠ acoustic adherence**: the state proves the constraint was *kept and sent*, not
   that the model obeyed it. Absence prompts ("no strings") are requests, not guarantees.
-* **Latest-only is a weak baseline**; a full-history arm is implemented but not run unless reported.
+* **Latest-only is a weak baseline**; full-history was run on one composition only, and the pilot
+  trajectory cannot separate it from structured state (no removals/overrides in the real runs).
 * The rule parser handles a fixed vocabulary; unsupported phrasing returns a clarification.
 
 ## Licenses
