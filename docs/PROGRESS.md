@@ -36,8 +36,9 @@ Read this first when resuming. Facts only; unverified items are marked.
 | Pilot runner, summary, CLI | 77a80be | 116 passed |
 | Gradio demo, opt-in real test | 5cafb01 | 122 passed, 1 skipped |
 
-Latest full check: `python -m pytest -q` -> 122 passed, 1 skipped (real test, opt-in);
-`ruff check .` -> clean; `ruff format --check .` -> clean.
+Final check (2026-12-04 ~05:20 PST): `python -m pytest -q -m "not real"` -> **128 passed**;
+`INTENTFLOW_REAL_TESTS=1 python -m pytest -q -m real` -> **1 passed** (163 s, real ACE-Step);
+`ruff check .` -> clean; `ruff format --check .` -> clean (28 files). No worker processes left running.
 
 ## Real inference status
 - **Smoke test: PASSED (real, local, 2026-12-04 03:23 PST).** Checkpoints (9.4 GB) auto-downloaded
@@ -80,3 +81,23 @@ because of heavy memory swapping on the machine (other applications); no failure
 1. Human listening with `intentflow listening-sheet <run>` (instruments/mood are unverified).
 2. Replace synthetic originals with a user-owned recording.
 3. Repeat runs with several seeds per arm to estimate run-to-run variance before any comparison.
+
+## Acceptance gates (PROMPTS.md final checklist)
+| Gate | Status |
+|---|---|
+| Real pretrained generation (not mock) | PASS: 30 real edits + smoke + real pytest |
+| >=1 three-turn sequence from original, outputs + metadata saved | PASS: 10 trajectories |
+| State persistence, override/removal/conflict, unit tests | PASS (CPU tests; real runs had no removals) |
+| Matched latest-only vs structured comparison | PASS: 3 compositions (+ full-history on 1) |
+| Objective diagnostic + unknown/error handling tested | PASS: tempo check, chroma diagnostic, calibrated |
+| CPU tests + lint executed and recorded | PASS |
+| README reproducible; no secrets/weights/private audio committed | PASS (paths sanitized; synthetic audio only) |
+| Cloud spend/shutdown | N/A: $0, no cloud resources created; local worker exits after each run |
+| Instruments/mood acoustic adherence | NOT VERIFIED: needs human listening (blinded sheets generated locally) |
+| Gradio UI | builds; live UI click-through not manually exercised by the agent |
+
+## Supported Eos wording
+Real functionality exists, so the planned sentence is supported as a description of purpose:
+"I've started building IntentFlow, a flow-matching music generation prototype extending my
+agent-memory research to preserving artistic intent across iterative edits." Do not claim the
+method improves adherence: the tempo observation is preliminary (n=8 per arm, synthetic audio).
