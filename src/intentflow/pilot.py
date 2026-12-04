@@ -339,3 +339,42 @@ def export_run(run_dir: Path, dest: Path, repo_root: Path = REPO_ROOT) -> Path:
     records = [read_json(p) for p in sorted(run_dir.glob("*/*/turn_*/record.json"))]
     atomic_write_json(dest / "turn_records.json", _strip_root(records, root))
     return dest
+
+
+def listening_sheet(run_dir: Path, seed: int = 0) -> tuple[Path, Path]:
+    """Write a blinded listening sheet and a separate unblinding key.
+
+    Clips are copied to ``listening/clip_XX.<ext>`` in random order so neither file
+    names nor paths reveal the arm; arm/turn live only in ``listening_key.json``.
+    The sheet lists the *intended* constraints to judge by ear for each clip.
+    """
+    import random
+    import shutil
+
+    clips = [r for r in (read_json(p) for p in sorted(run_dir.glob("*/*/turn_*/record.json")))
+             if r.get("generated")]  # fmt: skip
+    random.Random(seed).shuffle(clips)
+    out_dir = run_dir / "listening"
+    out_dir.mkdir(exist_ok=True)
+    lines = [
+        "# Blinded listening sheet",
+        "",
+        "For each clip mark every intended constraint yes / no / unsure, comparing with the "
+        "original. Do not open listening_key.json until finished.",
+        "",
+    ]
+    key: dict[str, Any] = {}
+    for n, rec in enumerate(clips, start=1):
+        src = Path(rec["generation"]["audio_path"])
+        clip = out_dir / f"clip_{n:02d}{src.suffix}"
+        shutil.copyfile(src, clip)
+        key[clip.name] = {"arm": rec["arm"], "turn": rec["turn"],
+                          "session_id": rec["session_id"], "source_audio": str(src)}  # fmt: skip
+        lines.append(f"## {clip.name}")
+        lines += [f"- [ ] {c['key']} = {c['value']}  (yes / no / unsure)"
+                  for c in rec["state_after"]["constraints"]]  # fmt: skip
+        lines += ["- overall musical quality 1-5: __", ""]
+    sheet, key_path = run_dir / "listening_sheet.md", run_dir / "listening_key.json"
+    sheet.write_text("\n".join(lines), encoding="utf-8")
+    atomic_write_json(key_path, key)
+    return sheet, key_path

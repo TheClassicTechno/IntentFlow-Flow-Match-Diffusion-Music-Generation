@@ -165,6 +165,14 @@ def cmd_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_listen(args: argparse.Namespace) -> int:
+    from .pilot import listening_sheet
+
+    sheet, key = listening_sheet(Path(args.run_dir), seed=args.seed)
+    print(f"blinded sheet: {sheet}\nkey (open only after listening): {key}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="intentflow", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)  # fmt: skip
@@ -213,6 +221,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("summarize", help="rebuild results.csv and pilot_summary.md")
     p.add_argument("run_dir")
     p.set_defaults(func=cmd_summarize)
+
+    p = sub.add_parser("listening-sheet", help="blinded manual-evaluation sheet for a run")
+    p.add_argument("run_dir")
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_listen)
 
     p = sub.add_parser("export", help="copy a run's metadata with absolute paths removed")
     p.add_argument("run_dir")

@@ -126,3 +126,19 @@ def test_export_removes_absolute_paths(config_path, tmp_path):
     for f in dest.iterdir():
         assert str(tmp_path) not in f.read_text(), f.name
     assert len(json.loads((dest / "turn_records.json").read_text())) == 6
+
+
+def test_listening_sheet_is_blinded(config_path, tmp_path):
+    from intentflow.pilot import listening_sheet
+
+    run = run_pilot(PilotConfig.load(config_path), MockGenerator(), tmp_path / "run",
+                    max_edits=6, evaluator=None)  # fmt: skip
+    sheet, key = listening_sheet(run)
+    text = sheet.read_text()
+    assert "latest_only" not in text and "structured" not in text
+    mapping = json.loads(key.read_text())
+    assert len(mapping) == 6 and {v["arm"] for v in mapping.values()} == {
+        "latest_only",
+        "structured",
+    }
+    assert all((run / "listening" / name).is_file() for name in mapping)
