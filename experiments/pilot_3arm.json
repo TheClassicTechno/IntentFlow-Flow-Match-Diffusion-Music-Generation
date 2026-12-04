@@ -1,0 +1,33 @@
+{
+  "label": "pilot-3arm",
+  "base_seed": 20261204,
+  "arms": [
+    "latest_only",
+    "structured",
+    "full_history"
+  ],
+  "settings": {
+    "model": "acestep-v15-turbo",
+    "task_type": "cover",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode",
+    "audio_cover_strength": 1.0,
+    "cover_noise_strength": 0.2,
+    "audio_format": "wav"
+  },
+  "compositions": [
+    {
+      "id": "synthetic_melody_100bpm",
+      "path": "examples/synthetic_melody_100bpm.wav",
+      "base_description": "instrumental solo piano piece",
+      "known_bpm": 100,
+      "provenance": "synthetic original tune rendered by intentflow.audio_fixtures (additive tones; not a human performance)",
+      "requests": [
+        "Add strings, keep the original melody at 100 BPM",
+        "Make it nostalgic",
+        "Add electronic percussion"
+      ]
+    }
+  ]
+}
