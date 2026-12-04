@@ -27,6 +27,11 @@ packages = ["src/intentflow"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning:audioread.*",
+    "ignore:PySoundFile failed:UserWarning",
+    "ignore::FutureWarning:librosa.*",
+]
 markers = [
     "real: opt-in tests that run real ACE-Step inference (set INTENTFLOW_REAL_TESTS=1)",
 ]
