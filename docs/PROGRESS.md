@@ -14,9 +14,9 @@ Read this first when resuming. Facts only; unverified items are marked.
   `llm_handler=None` and `thinking=False`.
 - **Isolation:** IntentFlow (Python 3.11 `.venv`) never imports torch/acestep. `ace_backend.py` launches
   `scripts/ace_worker.py` inside upstream's env (`uv run --project ...`) and talks JSON lines.
-- **Original audio:** no user recording supplied yet, so `examples/synthetic_melody_100bpm.wav` is a
-  synthetic original 8-bar tune rendered with additive tones (100 BPM, 20.2 s). It is **not** a human
-  performance. Replace it with a user-owned recording for the real showcase.
+- **Original audio:** synthetic originals in `examples/` (additive tones, not human performances) plus
+  the author's own piano recording (first 30 s, ~108 BPM), used with the author's consent. The
+  recording and all generated audio stay local (excluded from git); only metadata is committed.
 - **Prompt fairness:** all arms share one caption template; constraints only via caption text (no arm
   sets BPM/key metadata fields). Latest-only = constraints of latest request; structured = active
   state; full-history = naive concatenation of every turn's constraints plus all raw requests.
@@ -58,6 +58,7 @@ Final check (2026-12-04 ~05:20 PST): `python -m pytest -q -m "not real"` -> **12
 | pilot-v2 (11:36Z) | A minor 84 + D major 120 x {latest_only, structured} | 12/12 | complete | `results/pilot-v2/` |
 | pilot-fullhistory (11:54Z) | C major x {full_history} (separate process) | 3/3 | complete | `results/pilot-fullhistory/` |
 | pilot-3arm (12:12Z) | C major x all 3 arms in one process | 9/9 | complete | `results/pilot-3arm/` |
+| pilot-user-assign8 (13:53Z) | author's piano recording (~108 BPM) x all 3 arms | 9/9 | complete | `results/pilot-user-assign8/` |
 
 Mean wall time per edit ~79 s (pilot-v1). Model load after download ~60-120 s.
 
@@ -79,14 +80,14 @@ because of heavy memory swapping on the machine (other applications); no failure
 
 ## Next actions
 1. Human listening with `intentflow listening-sheet <run>` (instruments/mood are unverified).
-2. Replace synthetic originals with a user-owned recording.
+2. Record the listening judgments (sheets are still blank as of 2026-12-05).
 3. Repeat runs with several seeds per arm to estimate run-to-run variance before any comparison.
 
 ## Acceptance gates (PROMPTS.md final checklist)
 | Gate | Status |
 |---|---|
-| Real pretrained generation (not mock) | PASS: 30 real edits + smoke + real pytest |
-| >=1 three-turn sequence from original, outputs + metadata saved | PASS: 10 trajectories |
+| Real pretrained generation (not mock) | PASS: 39 real edits + smoke + real pytest |
+| >=1 three-turn sequence from original, outputs + metadata saved | PASS: 13 trajectories |
 | State persistence, override/removal/conflict, unit tests | PASS (CPU tests; real runs had no removals) |
 | Matched latest-only vs structured comparison | PASS: 3 compositions (+ full-history on 1) |
 | Objective diagnostic + unknown/error handling tested | PASS: tempo check, chroma diagnostic, calibrated |
